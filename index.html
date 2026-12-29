@@ -1,0 +1,1694 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="KDH CRM" />
+    <title>KDH Legal CRM</title>
+    <style>
+        :root {
+            --bg: #F1F5F9;
+            --surface: #FFFFFF;
+            --navy: #0F172A;
+            --navy-light: #1E293B;
+            --border: #CBD5E1;
+            --border-soft: #E2E8F0;
+            --text: #1E293B;
+            --muted: #64748B;
+            --orange: #EA580C;
+            --green: #16A34A;
+            --red: #DC2626;
+            --blue: #2563EB;
+            --purple: #7C3AED;
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            margin: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Hebrew", "Segoe UI", Arial, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            padding-top: env(safe-area-inset-top);
+            padding-bottom: env(safe-area-inset-bottom);
+            min-height: 100vh;
+        }
+
+        /* Header */
+        .topbar {
+            background: var(--navy);
+            color: #FFFFFF;
+            padding: 14px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            box-shadow: 0 2px 10px rgba(15, 23, 42, 0.15);
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .brand-badge {
+            background: #2563EB;
+            color: #FFF;
+            font-weight: 800;
+            padding: 6px 10px;
+            border-radius: 8px;
+            font-size: 14px;
+            letter-spacing: 0.5px;
+        }
+
+        .brand-title {
+            font-size: 16px;
+            font-weight: 700;
+        }
+
+        .brand-sub {
+            font-size: 12px;
+            color: #94A3B8;
+            display: block;
+        }
+
+        /* Tabs */
+        .tabs-bar {
+            background: var(--surface);
+            border-bottom: 1px solid var(--border);
+            padding: 10px 16px;
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .tab-btn {
+            border: 1px solid var(--border-soft);
+            background: #F8FAFC;
+            color: #334155;
+            padding: 11px 18px;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: all 0.15s ease;
+        }
+
+        .tab-btn.active {
+            background: var(--navy);
+            color: #FFFFFF;
+            border-color: var(--navy);
+            box-shadow: 0 2px 6px rgba(15, 23, 42, 0.2);
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1320px;
+            margin: 0 auto;
+            padding: 16px;
+        }
+
+        .tab-panel {
+            display: none;
+        }
+
+        .tab-panel.active {
+            display: block;
+        }
+
+        /* Cards & Controls */
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border-soft);
+            border-radius: 12px;
+            padding: 16px;
+            box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+        }
+
+        .toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 14px;
+        }
+
+        label.inline-check {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            background: #FFFFFF;
+            border: 1px solid var(--border);
+            padding: 8px 12px;
+            border-radius: 8px;
+        }
+
+        input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            accent-color: var(--navy);
+        }
+
+        input[type="text"],
+        input[type="tel"],
+        select,
+        textarea {
+            font-family: inherit;
+            font-size: 14px;
+            padding: 10px 12px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            background: #FFFFFF;
+            color: var(--text);
+            outline: none;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            border-color: var(--blue);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+        }
+
+        .btn {
+            font-family: inherit;
+            border: none;
+            border-radius: 9px;
+            padding: 11px 16px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            color: #FFFFFF;
+            background: var(--navy);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            transition: opacity 0.15s;
+        }
+
+        .btn:active {
+            opacity: 0.85;
+            transform: scale(0.99);
+        }
+
+        .btn:disabled {
+            background: #94A3B8;
+            cursor: not-allowed;
+            opacity: 0.7;
+        }
+
+        .btn-orange {
+            background: var(--orange);
+        }
+
+        .btn-green {
+            background: var(--green);
+        }
+
+        .btn-red {
+            background: var(--red);
+        }
+
+        .btn-blue {
+            background: var(--blue);
+        }
+
+        .btn-muted {
+            background: #475569;
+            padding: 8px 14px;
+            font-size: 13px;
+        }
+
+        .btn-chip {
+            background: #EFF6FF;
+            color: #1D4ED8;
+            border: 1px solid #BFDBFE;
+            padding: 7px 12px;
+            font-size: 13px;
+        }
+
+        /* Split layout for Agent Queue */
+        .agent-grid {
+            display: grid;
+            grid-template-columns: 360px 1fr;
+            gap: 16px;
+            align-items: start;
+        }
+
+        @media (max-width: 900px) {
+            .agent-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .queue-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            max-height: 640px;
+            overflow-y: auto;
+        }
+
+        .queue-item {
+            padding: 12px 14px;
+            border-radius: 10px;
+            border: 1px solid var(--border-soft);
+            cursor: pointer;
+            transition: all 0.12s;
+        }
+
+        .queue-item.p1 {
+            background: #FEF2F2;
+            border-right: 5px solid #DC2626;
+        }
+
+        .queue-item.p2 {
+            background: #FFF7ED;
+            border-right: 5px solid #EA580C;
+        }
+
+        .queue-item.p3 {
+            background: #EFF6FF;
+            border-right: 5px solid #2563EB;
+        }
+
+        .queue-item.selected {
+            outline: 2px solid var(--blue);
+            box-shadow: 0 3px 10px rgba(37, 99, 235, 0.15);
+        }
+
+        .q-title {
+            font-weight: 700;
+            font-size: 15px;
+            margin-bottom: 4px;
+        }
+
+        .q-desc {
+            font-size: 13px;
+            color: #475569;
+        }
+
+        .q-due {
+            display: inline-block;
+            margin-top: 5px;
+            font-size: 11px;
+            font-weight: 700;
+            color: #1E40AF;
+            background: #DBEAFE;
+            padding: 2px 7px;
+            border-radius: 6px;
+        }
+
+        /* Banners */
+        .banner {
+            padding: 11px 14px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 13px;
+            margin-bottom: 12px;
+            display: none;
+        }
+
+        .banner.show {
+            display: block;
+        }
+
+        .banner-conflict {
+            background: #FEE2E2;
+            border: 2px solid #DC2626;
+            color: #991B1B;
+        }
+
+        .banner-returning {
+            background: #EDE9FE;
+            border: 2px solid #7C3AED;
+            color: #5B21B6;
+        }
+
+        /* Lead Card Fields */
+        .lead-header {
+            font-size: 20px;
+            font-weight: 800;
+            color: var(--navy);
+            margin: 0 0 4px 0;
+        }
+
+        .lead-meta {
+            font-size: 13px;
+            color: var(--muted);
+            margin-bottom: 14px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px 14px;
+            margin-bottom: 12px;
+        }
+
+        @media (max-width: 700px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .field-group {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .field-group label {
+            font-size: 13px;
+            font-weight: 700;
+            color: #334155;
+        }
+
+        .action-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin: 12px 0;
+        }
+
+        .disq-row {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+
+        .history-box {
+            background: #F8FAFC;
+            border: 1px solid var(--border-soft);
+            border-radius: 8px;
+            padding: 12px;
+            font-size: 13px;
+            line-height: 1.6;
+            max-height: 180px;
+            overflow-y: auto;
+            white-space: pre-line;
+            color: #334155;
+        }
+
+        /* Tables */
+        .table-wrap {
+            overflow-x: auto;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            background: #FFFFFF;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13.5px;
+        }
+
+        th {
+            background: var(--navy);
+            color: #FFFFFF;
+            padding: 11px 10px;
+            font-weight: 700;
+            text-align: center;
+            white-space: nowrap;
+        }
+
+        td {
+            padding: 10px;
+            border-bottom: 1px solid var(--border-soft);
+            text-align: center;
+        }
+
+        tr.clickable {
+            cursor: pointer;
+        }
+
+        tr.clickable:hover {
+            background: #F8FAFC;
+        }
+
+        tr.row-selected {
+            background: #DBEAFE !important;
+        }
+
+        tr.row-zombie {
+            background: #FEF3C7;
+            color: #92400E;
+            font-weight: 600;
+        }
+
+        .badge-red {
+            background: #FEE2E2;
+            color: #991B1B;
+            padding: 4px 8px;
+            border-radius: 6px;
+            font-weight: 700;
+            display: inline-block;
+        }
+
+        .badge-green {
+            background: #DCFCE7;
+            color: #166534;
+            padding: 4px 8px;
+            border-radius: 6px;
+            font-weight: 700;
+            display: inline-block;
+        }
+
+        .badge-amber {
+            background: #FEF3C7;
+            color: #92400E;
+            padding: 4px 8px;
+            border-radius: 6px;
+            font-weight: 700;
+            display: inline-block;
+        }
+
+        /* KPI Summary Cards */
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        @media (max-width: 820px) {
+            .kpi-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        .kpi-card {
+            background: #FFFFFF;
+            border: 1px solid var(--border-soft);
+            border-radius: 12px;
+            padding: 14px 16px;
+            border-top: 4px solid var(--navy);
+        }
+
+        .kpi-label {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--muted);
+        }
+
+        .kpi-val {
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--navy);
+            margin-top: 4px;
+        }
+
+        .section-title {
+            font-size: 15px;
+            font-weight: 800;
+            margin: 16px 0 8px 0;
+            color: var(--navy);
+        }
+
+        /* Modal */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.55);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            z-index: 100;
+        }
+
+        .modal-backdrop.open {
+            display: flex;
+        }
+
+        .modal-box {
+            background: #FFFFFF;
+            border-radius: 14px;
+            max-width: 480px;
+            width: 100%;
+            padding: 22px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+        }
+
+        .modal-title {
+            font-size: 18px;
+            font-weight: 800;
+            margin: 0 0 10px 0;
+            color: var(--navy);
+        }
+
+        .modal-body {
+            font-size: 14px;
+            line-height: 1.6;
+            color: #334155;
+            white-space: pre-line;
+            margin-bottom: 18px;
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 10px;
+            justify-content: flex-end;
+            flex-wrap: wrap;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Top Bar -->
+    <header class="topbar">
+        <div class="brand">
+            <div class="brand-badge">KDH</div>
+            <div>
+                <div class="brand-title">KDH Legal CRM</div>
+                <span class="brand-sub">ניתוב מומחי ביטוח • תור בוקר • היסטוריית לקוח • היגיינת צנרת</span>
+            </div>
+        </div>
+        <button class="btn btn-muted" onclick="confirmResetDemo()">🔄 איפוס נתוני דמו</button>
+    </header>
+
+    <!-- Navigation Tabs -->
+    <nav class="tabs-bar">
+        <button class="tab-btn active" data-tab="agent" onclick="switchTab('agent')">🎯 תור הבוקר (נציג)</button>
+        <button class="tab-btn" data-tab="intake" onclick="switchTab('intake')">➕ קליטת ליד חדש</button>
+        <button class="tab-btn" data-tab="pipeline" onclick="switchTab('pipeline')">📋 כל הלידים & ציד זומבים</button>
+        <button class="tab-btn" data-tab="manager" onclick="switchTab('manager')">📊 דשבורד מנהל & תחרות</button>
+    </nav>
+
+    <main class="container">
+
+        <!-- ================= TAB 1: AGENT MORNING QUEUE ================= -->
+        <section id="tab-agent" class="tab-panel active">
+            <div class="toolbar">
+                <label style="font-weight:700;">נציג מחובר:</label>
+                <select id="agentSelect" onchange="renderAgentTab()"></select>
+                <label class="inline-check">
+                    <input type="checkbox" id="showFutureTasks" onchange="renderAgentTab()" />
+                    הצג גם משימות מתוזמנות למחר+
+                </label>
+                <div id="queueCounter" style="margin-right:auto; font-weight:800; color:#0F172A;"></div>
+            </div>
+
+            <div class="agent-grid">
+                <!-- Queue List -->
+                <div class="card">
+                    <div style="font-weight:700; font-size:13px; color:#475569; margin-bottom:10px;">
+                        תור משימות מתועדף (🔴 חדש | 🟠 אין מענה | 🔵 פולו-אפ)
+                    </div>
+                    <div id="queueList" class="queue-list"></div>
+                </div>
+
+                <!-- Active Lead Card -->
+                <div class="card">
+                    <div id="conflictBanner" class="banner banner-conflict">
+                        ⚠️ התראת ניגוד עניינים! נמצאה התאמה מול צד שכנגד/תיק קיים — יש לבדוק מול עו"ד לפני המשך טיפול.
+                    </div>
+                    <div id="returningBanner" class="banner banner-returning"></div>
+
+                    <h2 id="leadTitle" class="lead-header">בחר משימה מהתור</h2>
+                    <div id="leadMeta" class="lead-meta"></div>
+
+                    <div id="dynamicSection">
+                        <div style="font-weight:800; font-size:13px; margin-bottom:8px; color:#0F172A;">
+                            שאלות תשאול ממוקדות לתחום הביטוח:
+                        </div>
+                        <div id="dynamicFields" class="form-grid"></div>
+                    </div>
+
+                    <div class="field-group" style="margin-bottom:10px;">
+                        <label>סיכום שיחה / הערות:</label>
+                        <textarea id="callNotes" rows="2" placeholder="כתוב כאן הערות קצרות מהשיחה..."></textarea>
+                    </div>
+
+                    <div class="action-row">
+                        <button id="btnNoAnswer" class="btn btn-orange" onclick="handleNoAnswer()">📵 אין מענה
+                            (אוטומציית 1–3)</button>
+                        <button id="btnMeeting" class="btn btn-green" onclick="handleMeetingSet()">✅ נקבעה
+                            פגישה</button>
+                    </div>
+
+                    <div class="disq-row">
+                        <select id="disqReason">
+                            <option value="">-- בחר סיבת פסילה (חובה למניעת זבל) --</option>
+                            <option>לא בתחום התמחות המשרד</option>
+                            <option>יקר מדי / לא מעוניין בשכר טרחה</option>
+                            <option>פנה בטעות / מספר שגוי</option>
+                            <option>כבר מיוצג ע"י עורך דין אחר</option>
+                            <option>ניגוד עניינים</option>
+                        </select>
+                        <button id="btnDisqualify" class="btn btn-red" onclick="handleDisqualify()">🗑️ פסול
+                            ליד</button>
+                    </div>
+
+                    <div style="font-weight:800; font-size:13px; margin-bottom:6px;">📜 היסטוריית לקוח (פניות קודמות
+                        וציר שיחות):</div>
+                    <div id="historyBox" class="history-box"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= TAB 2: NEW LEAD INTAKE ================= -->
+        <section id="tab-intake" class="tab-panel">
+            <div class="card" style="max-width:760px; margin:0 auto;">
+                <h2 style="margin:0 0 6px 0; font-size:18px;">סימולטור קליטת ליד חדש (אתר / פייסבוק / גוגל)</h2>
+                <div style="font-size:13px; color:#475569; margin-bottom:12px;">
+                    מבצע אוטומטית: בדיקת ניגוד עניינים ← זיהוי לקוח חוזר ← ניתוב למומחה תחום הביטוח (או לגיבוי אם לא
+                    זמין).
+                </div>
+
+                <div class="toolbar" style="margin-bottom:16px;">
+                    <span style="font-size:13px; font-weight:700; color:#475569;">מילוי מהיר להדגמה בראיון:</span>
+                    <button class="btn btn-chip" onclick="fillDemoReturning()">🔄 דוגמת לקוח חוזר</button>
+                    <button class="btn btn-chip" onclick="fillDemoConflict()">⚠️ דוגמת ניגוד עניינים</button>
+                    <button class="btn btn-chip" onclick="fillDemoBackup()">🚀 דוגמת ביטוח לאומי (לגיבוי)</button>
+                </div>
+
+                <div class="form-grid">
+                    <div class="field-group">
+                        <label>שם מלא *</label>
+                        <input id="inName" type="text" placeholder="למשל: איתי לוי" />
+                    </div>
+                    <div class="field-group">
+                        <label>טלפון *</label>
+                        <input id="inPhone" type="tel" placeholder="050-0000000" />
+                    </div>
+                    <div class="field-group">
+                        <label>תעודת זהות (לזיהוי לקוח חוזר)</label>
+                        <input id="inId" type="text" placeholder="301234567" />
+                    </div>
+                    <div class="field-group">
+                        <label>צד שכנגד / חברת ביטוח</label>
+                        <input id="inOpposing" type="text" placeholder="הראל ביטוח / מגדל" />
+                    </div>
+                    <div class="field-group">
+                        <label>תחום ביטוח (מנתב למומחה)</label>
+                        <select id="inInsurance">
+                            <option>ביטוח לאומי</option>
+                            <option>סיעוד</option>
+                            <option>תאונות</option>
+                            <option>רכוש</option>
+                        </select>
+                    </div>
+                    <div class="field-group">
+                        <label>מקור הגעה</label>
+                        <select id="inSource">
+                            <option>Google</option>
+                            <option>Facebook</option>
+                            <option>Referral</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button class="btn btn-blue" style="width:100%; padding:13px; font-size:15px;"
+                    onclick="handleCreateLead()">
+                    🚀 קלוט ליד ונתב אוטומטית
+                </button>
+            </div>
+        </section>
+
+        <!-- ================= TAB 3: PIPELINE & ZOMBIE HUNT ================= -->
+        <section id="tab-pipeline" class="tab-panel">
+            <div class="toolbar">
+                <input id="pipeSearch" type="text" style="flex:2; min-width:200px;"
+                    placeholder="🔍 חיפוש לפי שם, טלפון, צד שכנגד או תחום..." oninput="renderPipelineTab()" />
+                <select id="pipeStatus" onchange="renderPipelineTab()">
+                    <option value="ALL">כל הסטטוסים</option>
+                    <option value="new">ליד חדש</option>
+                    <option value="no_answer_1">אין מענה 1</option>
+                    <option value="no_answer_2">אין מענה 2</option>
+                    <option value="meeting_set">נקבעה פגישה ✅</option>
+                    <option value="closed_no_answer">נסגר - אין מענה 3</option>
+                    <option value="disqualified">נפסל</option>
+                </select>
+                <select id="pipeAgent" onchange="renderPipelineTab()"></select>
+                <label class="inline-check">
+                    <input type="checkbox" id="pipeZombies" onchange="renderPipelineTab()" />
+                    🧟 רק לידים זומבים (5+ ימים)
+                </label>
+            </div>
+
+            <div class="table-wrap" style="margin-bottom:14px;">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>שם לקוח</th>
+                            <th>טלפון</th>
+                            <th>תחום ביטוח</th>
+                            <th>מקור</th>
+                            <th>נציג מטפל</th>
+                            <th>סטטוס</th>
+                            <th>נגיעה אחרונה</th>
+                            <th>היגיינה</th>
+                        </tr>
+                    </thead>
+                    <tbody id="pipelineTbody"></tbody>
+                </table>
+            </div>
+
+            <div class="card toolbar" style="margin-bottom:0;">
+                <span style="font-weight:700;">פעולת מנהל על הליד המסומן (הקש על שורה בטבלה):</span>
+                <select id="reassignAgent"></select>
+                <button class="btn btn-blue" onclick="handleReassign()">🔁 העבר ליד והקפץ לתור הבוקר</button>
+            </div>
+        </section>
+
+        <!-- ================= TAB 4: MANAGER DASHBOARD ================= -->
+        <section id="tab-manager" class="tab-panel">
+            <div class="kpi-grid" id="kpiCards"></div>
+
+            <div class="card" style="margin-bottom:14px;">
+                <div style="font-weight:800; font-size:14px; margin-bottom:10px;">
+                    זמינות נציגים (הסר V כדי לדמות חופשה ולהפעיל ניתוב גיבוי אוטומטי):
+                </div>
+                <div id="availabilityBar" class="toolbar" style="margin-bottom:0;"></div>
+            </div>
+
+            <div class="section-title">🏆 טבלת תחרות צוותית מנורמלת (Leaderboard & היגיינת צנרת)</div>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>נציג</th>
+                            <th>תחום התמחות</th>
+                            <th>לידים פעילים</th>
+                            <th>פגישות שנקבעו</th>
+                            <th>% מיעד התחום</th>
+                            <th>SLA ממוצע</th>
+                            <th>ציון היגיינה (ניקוי זבל)</th>
+                        </tr>
+                    </thead>
+                    <tbody id="leaderboardTbody"></tbody>
+                </table>
+            </div>
+
+            <div class="section-title">📈 איכות מקורות שיווק (איתור בזבוז תקציב לפי "אין מענה 3")</div>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>מקור שיווק</th>
+                            <th>סה"כ לידים</th>
+                            <th>נסגרו - אין מענה 3</th>
+                            <th>% לידים מתים (Dead Rate)</th>
+                            <th>% המרה לפגישה</th>
+                        </tr>
+                    </thead>
+                    <tbody id="sourcesTbody"></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <!-- Custom Modal -->
+    <div id="modalBackdrop" class="modal-backdrop">
+        <div class="modal-box">
+            <h3 id="modalTitle" class="modal-title"></h3>
+            <div id="modalBody" class="modal-body"></div>
+            <div id="modalActions" class="modal-actions"></div>
+        </div>
+    </div>
+
+    <script>
+        const STORAGE_KEY = "kdh_crm_state_v1";
+        const ACTIVE_STATUSES = ["new", "no_answer_1", "no_answer_2"];
+
+        const INSURANCE_QUESTIONS = {
+            "ביטוח לאומי": [
+                "אחוזי נכות קיימים (אם יש):",
+                "האם הוגשה תביעה בעבר?",
+                "האם קיים תיעוד רפואי עדכני?"
+            ],
+            "סיעוד": [
+                "קופת חולים / חברת ביטוח:",
+                "פוליסה פרטית או קבוצתית?",
+                "גיל המבוטח ומצב תפקודי:"
+            ],
+            "תאונות": [
+                "תאריך התאונה / האירוע:",
+                "קיים אישור משטרה או טופס 250?",
+                "מספר ימי מחלה / היעדרות:"
+            ],
+            "רכוש": [
+                "סוג הנזק (מים / אש / פריצה):",
+                "האם בוצעה הערכת שמאי?",
+                "התקבל מכתב דחייה מחברת הביטוח?"
+            ]
+        };
+
+        const STATUS_LABELS = {
+            new: "ליד חדש",
+            no_answer_1: "אין מענה 1",
+            no_answer_2: "אין מענה 2",
+            no_answer_3: "אין מענה 3",
+            meeting_set: "נקבעה פגישה ✅",
+            closed_no_answer: "נסגר - אין מענה 3",
+            disqualified: "נפסל",
+            reassigned: "הועבר לנציג אחר 🔁"
+        };
+
+        let state = null;
+        let selectedTaskId = null;
+        let selectedPipelineLeadId = null;
+
+        // Safe local date helpers (Safari / iPadOS safe)
+        function fmtDate(d) {
+            const pad = (n) => String(n).padStart(2, "0");
+            return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
+        }
+
+        function parseDate(str) {
+            return new Date(str.replace(" ", "T"));
+        }
+
+        function shiftTime({ days = 0, hours = 0, minutes = 0 }) {
+            const d = new Date();
+            d.setDate(d.getDate() + days);
+            d.setHours(d.getHours() + hours);
+            d.setMinutes(d.getMinutes() + minutes);
+            return fmtDate(d);
+        }
+
+        function todayISO() {
+            return fmtDate(new Date()).slice(0, 10);
+        }
+
+        // Seed initial realistic KDH data
+        function buildSeedState() {
+            const now = fmtDate(new Date());
+            return {
+                nextIds: { lead: 12, task: 7, interaction: 6 },
+                agents: [
+                    { id: 1, name: "דניאל כהן", specialty: "ביטוח לאומי", backup_agent_id: 2, max_active_leads: 15, is_available: true, monthly_meeting_target: 20 },
+                    { id: 2, name: "נועה לוי", specialty: "סיעוד", backup_agent_id: 1, max_active_leads: 12, is_available: true, monthly_meeting_target: 12 },
+                    { id: 3, name: "עומר מזרחי", specialty: "תאונות", backup_agent_id: 4, max_active_leads: 20, is_available: true, monthly_meeting_target: 25 },
+                    { id: 4, name: "שירה אברהם", specialty: "רכוש", backup_agent_id: 3, max_active_leads: 15, is_available: true, monthly_meeting_target: 15 }
+                ],
+                leads: [
+                    { id: 1, full_name: "יוסי ישראלי", phone: "050-1112233", id_number: "301234567", opposing_party: "הראל ביטוח", insurance_type: "ביטוח לאומי", source: "Google", status: "new", no_answer_count: 0, assigned_agent_id: 1, conflict_flag: false, created_at: shiftTime({ minutes: -12 }), first_contact_at: null, last_touch_at: shiftTime({ minutes: -12 }), disqualification_reason: null },
+                    { id: 2, full_name: "מיכל רוזן", phone: "052-4445566", id_number: "204567891", opposing_party: "מגדל", insurance_type: "סיעוד", source: "Facebook", status: "new", no_answer_count: 0, assigned_agent_id: 2, conflict_flag: false, created_at: shiftTime({ minutes: -25 }), first_contact_at: null, last_touch_at: shiftTime({ minutes: -25 }), disqualification_reason: null },
+                    { id: 3, full_name: "אבי גולן", phone: "054-7778899", id_number: "312345678", opposing_party: "הפניקס", insurance_type: "תאונות", source: "Google", status: "new", no_answer_count: 0, assigned_agent_id: 3, conflict_flag: false, created_at: shiftTime({ minutes: -5 }), first_contact_at: null, last_touch_at: shiftTime({ minutes: -5 }), disqualification_reason: null },
+                    { id: 4, full_name: "רונית שמש", phone: "050-2223344", id_number: "034567892", opposing_party: "כלל ביטוח", insurance_type: "ביטוח לאומי", source: "Facebook", status: "no_answer_1", no_answer_count: 1, assigned_agent_id: 1, conflict_flag: false, created_at: shiftTime({ days: -1 }), first_contact_at: shiftTime({ days: -1, minutes: 18 }), last_touch_at: shiftTime({ days: -1 }), disqualification_reason: null },
+                    { id: 5, full_name: "גיל ברק", phone: "053-8889900", id_number: "208765432", opposing_party: "מנורה מבטחים", insurance_type: "רכוש", source: "Facebook", status: "no_answer_2", no_answer_count: 2, assigned_agent_id: 4, conflict_flag: false, created_at: shiftTime({ days: -3 }), first_contact_at: shiftTime({ days: -3, minutes: 30 }), last_touch_at: shiftTime({ days: -2 }), disqualification_reason: null },
+                    { id: 6, full_name: "אליעזר כץ", phone: "054-3331122", id_number: "021234567", opposing_party: "מגדל", insurance_type: "תאונות", source: "Facebook", status: "no_answer_1", no_answer_count: 1, assigned_agent_id: 3, conflict_flag: false, created_at: shiftTime({ days: -7 }), first_contact_at: shiftTime({ days: -7, minutes: 40 }), last_touch_at: shiftTime({ days: -6 }), disqualification_reason: null },
+                    { id: 7, full_name: "תמר פרידמן", phone: "052-9990011", id_number: "315678901", opposing_party: "איילון", insurance_type: "ביטוח לאומי", source: "Facebook", status: "closed_no_answer", no_answer_count: 3, assigned_agent_id: 1, conflict_flag: false, created_at: shiftTime({ days: -5 }), first_contact_at: shiftTime({ days: -5, minutes: 10 }), last_touch_at: shiftTime({ days: -1 }), disqualification_reason: "אין מענה 3 ניסיונות" },
+                    { id: 8, full_name: "דוד מלכה", phone: "050-6667788", id_number: "045678912", opposing_party: "הראל ביטוח", insurance_type: "רכוש", source: "Facebook", status: "closed_no_answer", no_answer_count: 3, assigned_agent_id: 4, conflict_flag: false, created_at: shiftTime({ days: -6 }), first_contact_at: shiftTime({ days: -6, minutes: 20 }), last_touch_at: shiftTime({ days: -2 }), disqualification_reason: "אין מענה 3 ניסיונות" },
+                    { id: 9, full_name: "יעל סגל", phone: "054-1231234", id_number: "209876543", opposing_party: "כלל ביטוח", insurance_type: "סיעוד", source: "Google", status: "meeting_set", no_answer_count: 0, assigned_agent_id: 2, conflict_flag: false, created_at: shiftTime({ days: -2 }), first_contact_at: shiftTime({ days: -2, minutes: 8 }), last_touch_at: shiftTime({ days: -1 }), disqualification_reason: null },
+                    { id: 10, full_name: "משה ביטון", phone: "052-3213214", id_number: "038765432", opposing_party: "הפניקס", insurance_type: "תאונות", source: "Referral", status: "meeting_set", no_answer_count: 0, assigned_agent_id: 3, conflict_flag: false, created_at: shiftTime({ days: -2 }), first_contact_at: shiftTime({ days: -2, minutes: 15 }), last_touch_at: shiftTime({ days: -1 }), disqualification_reason: null },
+                    { id: 11, full_name: "אורלי דהן", phone: "050-5554433", id_number: "305432198", opposing_party: "הראל ביטוח", insurance_type: "ביטוח לאומי", source: "Google", status: "meeting_set", no_answer_count: 0, assigned_agent_id: 1, conflict_flag: false, created_at: shiftTime({ days: -3 }), first_contact_at: shiftTime({ days: -3, minutes: 11 }), last_touch_at: shiftTime({ days: -2 }), disqualification_reason: null }
+                ],
+                interactions: [
+                    { id: 1, lead_id: 4, agent_id: 1, channel: "call", outcome: "no_answer_1", notes: "צילצל ללא מענה בבוקר, תוזמן לשעה הפוכה", timestamp: shiftTime({ days: -1 }) },
+                    { id: 2, lead_id: 5, agent_id: 4, channel: "call", outcome: "no_answer_1", notes: "ניסיון ראשון ללא מענה", timestamp: shiftTime({ days: -3 }) },
+                    { id: 3, lead_id: 5, agent_id: 4, channel: "call", outcome: "no_answer_2", notes: "ניסיון שני, נשלחה הודעת וואטסאפ", timestamp: shiftTime({ days: -2 }) },
+                    { id: 4, lead_id: 6, agent_id: 3, channel: "call", outcome: "no_answer_1", notes: "לא ענה — נשכח ללא משימת המשך", timestamp: shiftTime({ days: -6 }) },
+                    { id: 5, lead_id: 9, agent_id: 2, channel: "call", outcome: "meeting_set", notes: "תואמה פגישת ייעוץ עם עו\"ד למחר ב-11:00", timestamp: shiftTime({ days: -1 }) }
+                ],
+                tasks: [
+                    { id: 1, lead_id: 1, agent_id: 1, due_at: now, priority: 1, description: "ליד חדש - ביטוח לאומי (Google)", is_completed: false },
+                    { id: 2, lead_id: 2, agent_id: 2, due_at: now, priority: 1, description: "ליד חדש - סיעוד (Facebook)", is_completed: false },
+                    { id: 3, lead_id: 3, agent_id: 3, due_at: now, priority: 1, description: "ליד חדש - תאונות (Google)", is_completed: false },
+                    { id: 4, lead_id: 4, agent_id: 1, due_at: now, priority: 2, description: "חזרה - אין מענה 1", is_completed: false },
+                    { id: 5, lead_id: 5, agent_id: 4, due_at: now, priority: 2, description: "חזרה + וואטסאפ - אין מענה 2", is_completed: false },
+                    { id: 6, lead_id: 9, agent_id: 2, due_at: now, priority: 3, description: "פולו-אפ אחרי תיאום פגישה", is_completed: false }
+                ]
+            };
+        }
+
+        function loadState() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) return JSON.parse(raw);
+            } catch (e) { }
+            const seed = buildSeedState();
+            saveState(seed);
+            return seed;
+        }
+
+        function saveState(s = state) {
+            try { localStorage.setItem(STORAGE_KEY, JSON.stringify(s)); } catch (e) { }
+        }
+
+        function getAgent(id) {
+            return state.agents.find(a => a.id === Number(id));
+        }
+
+        function getLead(id) {
+            return state.leads.find(l => l.id === Number(id));
+        }
+
+        // Modal Helper
+        function openModal(title, body, buttons = [{ label: "סגור", cls: "btn", onClick: closeModal }]) {
+            document.getElementById("modalTitle").textContent = title;
+            document.getElementById("modalBody").textContent = body;
+            const actions = document.getElementById("modalActions");
+            actions.innerHTML = "";
+            buttons.forEach(b => {
+                const el = document.createElement("button");
+                el.className = b.cls || "btn";
+                el.textContent = b.label;
+                el.onclick = () => {
+                    if (b.onClick) b.onClick();
+                };
+                actions.appendChild(el);
+            });
+            document.getElementById("modalBackdrop").classList.add("open");
+        }
+
+        function closeModal() {
+            document.getElementById("modalBackdrop").classList.remove("open");
+        }
+
+        function copyText(text) {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text).catch(() => { });
+            } else {
+                const ta = document.createElement("textarea");
+                ta.value = text;
+                document.body.appendChild(ta);
+                ta.select();
+                document.execCommand("copy");
+                document.body.removeChild(ta);
+            }
+        }
+
+        // Tabs
+        function switchTab(tabName) {
+            document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tabName));
+            document.querySelectorAll(".tab-panel").forEach(p => p.classList.toggle("active", p.id === `tab-${tabName}`));
+            if (tabName === "agent") renderAgentTab();
+            if (tabName === "pipeline") renderPipelineTab();
+            if (tabName === "manager") renderManagerTab();
+        }
+
+        // Populate Dropdowns once
+        function populateAgentSelects() {
+            const agSel = document.getElementById("agentSelect");
+            const pipeAg = document.getElementById("pipeAgent");
+            const reAg = document.getElementById("reassignAgent");
+
+            agSel.innerHTML = state.agents.map(a => `<option value="${a.id}">${a.name} — התמחות: ${a.specialty}</option>`).join("");
+            pipeAg.innerHTML = `<option value="ALL">כל הנציגים</option>` + state.agents.map(a => `<option value="${a.id}">${a.name}</option>`).join("");
+            reAg.innerHTML = state.agents.map(a => `<option value="${a.id}">${a.name} (${a.specialty})</option>`).join("");
+        }
+
+        // ================= TAB 1 LOGIC =================
+        function renderAgentTab() {
+            const agentId = Number(document.getElementById("agentSelect").value);
+            const showFuture = document.getElementById("showFutureTasks").checked;
+            const today = todayISO();
+
+            let tasks = state.tasks
+                .filter(t => t.agent_id === agentId && !t.is_completed)
+                .sort((a, b) => a.priority - b.priority || a.due_at.localeCompare(b.due_at));
+
+            if (!showFuture) {
+                tasks = tasks.filter(t => t.due_at.slice(0, 10) <= today);
+            }
+
+            const listEl = document.getElementById("queueList");
+            const counterEl = document.getElementById("queueCounter");
+            listEl.innerHTML = "";
+
+            if (tasks.length === 0) {
+                counterEl.textContent = "🎉 Inbox Zero! אין משימות פתוחות להיום";
+                listEl.innerHTML = `<div style="padding:20px; text-align:center; color:#64748B;">אין משימות ממתינות להיום.<br>אפשר לסמן "הצג גם משימות למחר+" או לקלוט ליד חדש.</div>`;
+                selectedTaskId = null;
+                renderActiveLeadCard(null);
+                return;
+            }
+
+            counterEl.textContent = `משימות פתוחות בתור: ${tasks.length}`;
+            if (!tasks.some(t => t.id === selectedTaskId)) {
+                selectedTaskId = tasks[0].id;
+            }
+
+            const icons = { 1: "🔴", 2: "🟠", 3: "🔵" };
+            tasks.forEach(t => {
+                const lead = getLead(t.lead_id);
+                const div = document.createElement("div");
+                div.className = `queue-item p${t.priority}` + (t.id === selectedTaskId ? " selected" : "");
+                const futureTag = t.due_at.slice(0, 10) > today ? `<div class="q-due">מתוזמן ל-${t.due_at.slice(0, 16)}</div>` : "";
+                const conflictTag = lead.conflict_flag ? " ⚠️" : "";
+                div.innerHTML = `
+          <div class="q-title">${icons[t.priority] || "⚪"} ${lead.full_name} (${lead.phone})${conflictTag}</div>
+          <div class="q-desc">${t.description}</div>
+          ${futureTag}
+        `;
+                div.onclick = () => {
+                    selectedTaskId = t.id;
+                    renderAgentTab();
+                };
+                listEl.appendChild(div);
+            });
+
+            const activeTask = tasks.find(t => t.id === selectedTaskId);
+            renderActiveLeadCard(activeTask);
+        }
+
+        function getClientHistory(leadId) {
+            const current = getLead(leadId);
+            if (!current) return { previousLeads: [], interactions: [] };
+
+            const allClientLeads = state.leads
+                .filter(l =>
+                    l.id === leadId ||
+                    (current.id_number && l.id_number === current.id_number) ||
+                    (current.phone && l.phone === current.phone)
+                )
+                .sort((a, b) => b.created_at.localeCompare(a.created_at));
+
+            const idSet = new Set(allClientLeads.map(l => l.id));
+            const previousLeads = allClientLeads.filter(l => l.id !== leadId);
+            const interactions = state.interactions
+                .filter(ix => idSet.has(ix.lead_id))
+                .sort((a, b) => b.timestamp.localeCompare(a.timestamp));
+
+            return { previousLeads, interactions };
+        }
+
+        function renderActiveLeadCard(task) {
+            const conflictBanner = document.getElementById("conflictBanner");
+            const returningBanner = document.getElementById("returningBanner");
+            const titleEl = document.getElementById("leadTitle");
+            const metaEl = document.getElementById("leadMeta");
+            const dynEl = document.getElementById("dynamicFields");
+            const notesEl = document.getElementById("callNotes");
+            const histEl = document.getElementById("historyBox");
+            const disqSel = document.getElementById("disqReason");
+
+            const enabled = Boolean(task);
+            document.getElementById("btnNoAnswer").disabled = !enabled;
+            document.getElementById("btnMeeting").disabled = !enabled;
+            document.getElementById("btnDisqualify").disabled = !enabled;
+            disqSel.disabled = !enabled;
+            notesEl.value = "";
+            disqSel.value = "";
+
+            if (!task) {
+                conflictBanner.classList.remove("show");
+                returningBanner.classList.remove("show");
+                titleEl.textContent = "🎉 הגעת ל-Inbox Zero!";
+                metaEl.textContent = "אין כרגע משימות ממתינות להיום לנציג זה.";
+                dynEl.innerHTML = "";
+                histEl.textContent = "";
+                return;
+            }
+
+            const lead = getLead(task.lead_id);
+            conflictBanner.classList.toggle("show", Boolean(lead.conflict_flag));
+
+            titleEl.textContent = `${lead.full_name}  |  ${lead.phone}`;
+            metaEl.textContent = `תחום: ${lead.insurance_type}  •  צד שכנגד: ${lead.opposing_party || "לא צוין"}  •  מקור: ${lead.source}  •  ניסיונות אין מענה: ${lead.no_answer_count}/3`;
+
+            // Dynamic specialty questions
+            const questions = INSURANCE_QUESTIONS[lead.insurance_type] || [];
+            dynEl.innerHTML = questions.map((q, idx) => `
+        <div class="field-group">
+          <label>${q}</label>
+          <input type="text" class="dyn-input" data-q="${q}" id="dyn_${idx}" />
+        </div>
+      `).join("");
+
+            // Client history
+            const { previousLeads, interactions } = getClientHistory(lead.id);
+            if (previousLeads.length > 0) {
+                returningBanner.textContent = `🔄 לקוח חוזר! נמצאו ${previousLeads.length} פניות קודמות במערכת — ראה פירוט בתיבת ההיסטוריה למטה.`;
+                returningBanner.classList.add("show");
+            } else {
+                returningBanner.classList.remove("show");
+            }
+
+            const lines = [];
+            if (previousLeads.length > 0) {
+                lines.push("── פניות קודמות של הלקוח ──");
+                previousLeads.forEach(p => {
+                    const ag = getAgent(p.assigned_agent_id);
+                    const reason = p.disqualification_reason ? ` (${p.disqualification_reason})` : "";
+                    lines.push(`• ${p.created_at.slice(0, 10)} | ${p.insurance_type} | סטטוס: ${STATUS_LABELS[p.status] || p.status}${reason} | נציג: ${ag ? ag.name : "-"}`);
+                });
+            }
+            if (interactions.length > 0) {
+                if (lines.length) lines.push("");
+                lines.push("── ציר שיחות ותיעוד ──");
+                interactions.forEach(ix => {
+                    const ag = getAgent(ix.agent_id);
+                    const ixLead = getLead(ix.lead_id);
+                    const noteTxt = ix.notes ? ` — ${ix.notes}` : "";
+                    lines.push(`• [${ix.timestamp.slice(0, 16)}] (${ixLead ? ixLead.insurance_type : ""}) ${ag ? ag.name : ""}: ${STATUS_LABELS[ix.outcome] || ix.outcome}${noteTxt}`);
+                });
+            }
+
+            histEl.textContent = lines.length ? lines.join("\n") : "אין עדיין פניות קודמות או שיחות מתועדות ללקוח זה.";
+        }
+
+        function collectNotes() {
+            const parts = [];
+            document.querySelectorAll(".dyn-input").forEach(inp => {
+                if (inp.value.trim()) parts.push(`${inp.dataset.q} ${inp.value.trim()}`);
+            });
+            const free = document.getElementById("callNotes").value.trim();
+            if (free) parts.push(free);
+            return parts.join(" | ");
+        }
+
+        function handleNoAnswer() {
+            const task = state.tasks.find(t => t.id === selectedTaskId);
+            if (!task) return;
+            const lead = getLead(task.lead_id);
+            const agentId = Number(document.getElementById("agentSelect").value);
+            const now = new Date();
+            const nowStr = fmtDate(now);
+
+            lead.no_answer_count += 1;
+            if (!lead.first_contact_at) lead.first_contact_at = nowStr;
+            lead.last_touch_at = nowStr;
+
+            state.tasks.forEach(t => { if (t.lead_id === lead.id && !t.is_completed) t.is_completed = true; });
+            state.interactions.push({
+                id: state.nextIds.interaction++,
+                lead_id: lead.id,
+                agent_id: agentId,
+                channel: "call",
+                outcome: `no_answer_${lead.no_answer_count}`,
+                notes: collectNotes(),
+                timestamp: nowStr
+            });
+
+            if (lead.no_answer_count === 1) {
+                lead.status = "no_answer_1";
+                const nextDue = new Date(now);
+                nextDue.setDate(nextDue.getDate() + 1);
+                nextDue.setHours(now.getHours() < 13 ? 16 : 10, 0, 0, 0);
+                state.tasks.push({
+                    id: state.nextIds.task++,
+                    lead_id: lead.id,
+                    agent_id: agentId,
+                    due_at: fmtDate(nextDue),
+                    priority: 2,
+                    description: "חזרה - אין מענה 1 (שעה הפוכה)",
+                    is_completed: false
+                });
+                saveState();
+                renderAgentTab();
+                openModal("אין מענה 1 תועד", "הליד ירד מתור העבודה להיום ותוזמן אוטומטית למחר בשעה הפוכה.");
+            } else if (lead.no_answer_count === 2) {
+                lead.status = "no_answer_2";
+                const nextDue = shiftTime({ hours: 48 });
+                state.tasks.push({
+                    id: state.nextIds.task++,
+                    lead_id: lead.id,
+                    agent_id: agentId,
+                    due_at: nextDue,
+                    priority: 2,
+                    description: "חזרה אחרונה + וואטסאפ - אין מענה 2",
+                    is_completed: false
+                });
+                const waMsg = `שלום ${lead.full_name}, ניסינו לחזור אליך ממשרד עו"ד KDH לגבי פנייתך בנושא ${lead.insurance_type}. מתי נוח לשוחח קצרות?`;
+                saveState();
+                renderAgentTab();
+                openModal(
+                    "אין מענה 2 — המלצה להודעת וואטסאפ",
+                    `הליד תוזמן לניסיון אחרון בעוד 48 שעות.\n\nהודעת וואטסאפ מוצעת ללקוח:\n"${waMsg}"`,
+                    [
+                        {
+                            label: "📋 העתק הודעת וואטסאפ",
+                            cls: "btn btn-green",
+                            onClick: () => { copyText(waMsg); closeModal(); }
+                        },
+                        { label: "סגור", cls: "btn btn-muted", onClick: closeModal }
+                    ]
+                );
+            } else {
+                lead.status = "closed_no_answer";
+                lead.disqualification_reason = "אין מענה 3 ניסיונות";
+                saveState();
+                renderAgentTab();
+                openModal(
+                    "אין מענה 3 — עצירת שריפת זמן",
+                    "בוצעו 3 ניסיונות ללא מענה.\nהליד הועבר לסטטוס 'נסגר - אין מענה 3' והוצא אוטומטית מתור השיחות."
+                );
+            }
+        }
+
+        function handleMeetingSet() {
+            const task = state.tasks.find(t => t.id === selectedTaskId);
+            if (!task) return;
+            const lead = getLead(task.lead_id);
+            const agentId = Number(document.getElementById("agentSelect").value);
+            const nowStr = fmtDate(new Date());
+
+            lead.status = "meeting_set";
+            if (!lead.first_contact_at) lead.first_contact_at = nowStr;
+            lead.last_touch_at = nowStr;
+
+            state.tasks.forEach(t => { if (t.lead_id === lead.id && !t.is_completed) t.is_completed = true; });
+            state.interactions.push({
+                id: state.nextIds.interaction++,
+                lead_id: lead.id,
+                agent_id: agentId,
+                channel: "call",
+                outcome: "meeting_set",
+                notes: collectNotes(),
+                timestamp: nowStr
+            });
+            state.tasks.push({
+                id: state.nextIds.task++,
+                lead_id: lead.id,
+                agent_id: agentId,
+                due_at: shiftTime({ hours: 48 }),
+                priority: 3,
+                description: "פולו-אפ אחרי תיאום פגישה / שכר טרחה",
+                is_completed: false
+            });
+
+            saveState();
+            renderAgentTab();
+            openModal("כל הכבוד! 🎉", "נקבעה פגישה! נפתחה אוטומטית משימת פולו-אפ לעוד 48 שעות, והציון שלך ב-Leaderboard התעדכן.");
+        }
+
+        function handleDisqualify() {
+            const task = state.tasks.find(t => t.id === selectedTaskId);
+            if (!task) return;
+            const reason = document.getElementById("disqReason").value;
+            if (!reason) {
+                openModal("מניעת זבל בצנרת", "לא ניתן לפסול ליד בלי לבחור סיבת פסילה מדויקת!");
+                return;
+            }
+
+            const lead = getLead(task.lead_id);
+            const agentId = Number(document.getElementById("agentSelect").value);
+            const nowStr = fmtDate(new Date());
+
+            lead.status = "disqualified";
+            lead.disqualification_reason = reason;
+            if (!lead.first_contact_at) lead.first_contact_at = nowStr;
+            lead.last_touch_at = nowStr;
+
+            state.tasks.forEach(t => { if (t.lead_id === lead.id && !t.is_completed) t.is_completed = true; });
+            state.interactions.push({
+                id: state.nextIds.interaction++,
+                lead_id: lead.id,
+                agent_id: agentId,
+                channel: "call",
+                outcome: "disqualified",
+                notes: collectNotes(),
+                timestamp: nowStr
+            });
+
+            saveState();
+            renderAgentTab();
+            openModal("הליד נסגר", `הליד נפסל והוצא מהתור.\nסיבה מתועדת: ${reason}`);
+        }
+
+        // ================= TAB 2 LOGIC: INTAKE =================
+        function fillDemoReturning() {
+            document.getElementById("inName").value = "יוסי ישראלי";
+            document.getElementById("inPhone").value = "050-1112233";
+            document.getElementById("inId").value = "301234567";
+            document.getElementById("inOpposing").value = "הפניקס";
+            document.getElementById("inInsurance").value = "תאונות";
+            document.getElementById("inSource").value = "Google";
+        }
+
+        function fillDemoConflict() {
+            document.getElementById("inName").value = "אביב לוי";
+            document.getElementById("inPhone").value = "054-8881234";
+            document.getElementById("inId").value = "319998887";
+            document.getElementById("inOpposing").value = "יוסי ישראלי";
+            document.getElementById("inInsurance").value = "רכוש";
+            document.getElementById("inSource").value = "Referral";
+        }
+
+        function fillDemoBackup() {
+            document.getElementById("inName").value = "שרית אברהמי";
+            document.getElementById("inPhone").value = "052-7771122";
+            document.getElementById("inId").value = "205551112";
+            document.getElementById("inOpposing").value = "המוסד לביטוח לאומי";
+            document.getElementById("inInsurance").value = "ביטוח לאומי";
+            document.getElementById("inSource").value = "Google";
+        }
+
+        function handleCreateLead() {
+            const full_name = document.getElementById("inName").value.trim();
+            const phone = document.getElementById("inPhone").value.trim();
+            const id_number = document.getElementById("inId").value.trim();
+            const opposing_party = document.getElementById("inOpposing").value.trim();
+            const insurance_type = document.getElementById("inInsurance").value;
+            const source = document.getElementById("inSource").value;
+
+            if (!full_name || !phone) {
+                openModal("שדות חסרים", "יש להזין לפחות שם מלא וטלפון.");
+                return;
+            }
+
+            // 1. Conflict check
+            const conflict = state.leads.some(l =>
+                (full_name && l.opposing_party === full_name) ||
+                (opposing_party && l.full_name === opposing_party)
+            );
+
+            // 2. Returning client check
+            const prevCount = state.leads.filter(l =>
+                (id_number && l.id_number === id_number) ||
+                (phone && l.phone === phone)
+            ).length;
+
+            // 3. Skill-based routing + backup overflow
+            const primary = state.agents.find(a => a.specialty === insurance_type);
+            const activeCount = state.leads.filter(l => l.assigned_agent_id === primary.id && ACTIVE_STATUSES.includes(l.status)).length;
+            let chosen = primary;
+            let routedToBackup = false;
+
+            if (!primary.is_available || activeCount >= primary.max_active_leads) {
+                const backup = getAgent(primary.backup_agent_id);
+                if (backup) {
+                    chosen = backup;
+                    routedToBackup = true;
+                }
+            }
+
+            const nowStr = fmtDate(new Date());
+            const newLeadId = state.nextIds.lead++;
+            state.leads.push({
+                id: newLeadId,
+                full_name, phone, id_number, opposing_party, insurance_type, source,
+                status: "new",
+                no_answer_count: 0,
+                assigned_agent_id: chosen.id,
+                conflict_flag: conflict,
+                created_at: nowStr,
+                first_contact_at: null,
+                last_touch_at: nowStr,
+                disqualification_reason: null
+            });
+
+            const tags = [];
+            if (conflict) tags.push("⚠️ ניגוד עניינים");
+            if (prevCount > 0) tags.push(`🔄 לקוח חוזר (${prevCount} קודמים)`);
+            const prefix = tags.length ? tags.join(" | ") + " | " : "";
+
+            state.tasks.push({
+                id: state.nextIds.task++,
+                lead_id: newLeadId,
+                agent_id: chosen.id,
+                due_at: nowStr,
+                priority: 1,
+                description: `${prefix}ליד חדש - ${insurance_type} (${source})`,
+                is_completed: false
+            });
+
+            saveState();
+
+            ["inName", "inPhone", "inId", "inOpposing"].forEach(id => document.getElementById(id).value = "");
+
+            const backupNote = routedToBackup ? "\n🔄 הנציג הראשי לא זמין/עמוס — הליד נותב אוטומטית לנציג הגיבוי!" : "";
+            const conflictNote = conflict ? "\n⚠️ נמצא חשד לניגוד עניינים! דגל אדום הודלק על הכרטיס." : "\n✅ בדיקת ניגוד עניינים עברה נקייה.";
+            const returningNote = prevCount > 0 ? `\n🔄 זוהה לקוח חוזר! נמצאו ${prevCount} פניות קודמות — ההיסטוריה צורפה לכרטיס.` : "";
+
+            openModal(
+                "הליד נקלט ונותב בהצלחה",
+                `הליד '${full_name}' נכנס לראש תור הבוקר של: ${chosen.name}${backupNote}${conflictNote}${returningNote}`,
+                [
+                    {
+                        label: `עבור לתור של ${chosen.name}`,
+                        cls: "btn btn-blue",
+                        onClick: () => {
+                            document.getElementById("agentSelect").value = chosen.id;
+                            closeModal();
+                            switchTab("agent");
+                        }
+                    },
+                    { label: "סגור", cls: "btn btn-muted", onClick: closeModal }
+                ]
+            );
+        }
+
+        // ================= TAB 3 LOGIC: PIPELINE & ZOMBIES =================
+        function isZombie(lead) {
+            if (!ACTIVE_STATUSES.includes(lead.status)) return false;
+            const diffDays = (new Date() - parseDate(lead.last_touch_at)) / (1000 * 60 * 60 * 24);
+            return diffDays >= 5;
+        }
+
+        function renderPipelineTab() {
+            const q = document.getElementById("pipeSearch").value.trim().toLowerCase();
+            const statusF = document.getElementById("pipeStatus").value;
+            const agentF = document.getElementById("pipeAgent").value;
+            const onlyZ = document.getElementById("pipeZombies").checked;
+
+            const filtered = state.leads
+                .filter(l => {
+                    const z = isZombie(l);
+                    if (q) {
+                        const hay = `${l.full_name} ${l.phone} ${l.opposing_party || ""} ${l.insurance_type}`.toLowerCase();
+                        if (!hay.includes(q)) return false;
+                    }
+                    if (statusF !== "ALL" && l.status !== statusF) return false;
+                    if (agentF !== "ALL" && l.assigned_agent_id !== Number(agentF)) return false;
+                    if (onlyZ && !z) return false;
+                    return true;
+                })
+                .sort((a, b) => b.created_at.localeCompare(a.created_at));
+
+            const tbody = document.getElementById("pipelineTbody");
+            tbody.innerHTML = "";
+
+            if (filtered.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="9" style="padding:20px; color:#64748B;">לא נמצאו לידים תואמים לסינון.</td></tr>`;
+                return;
+            }
+
+            filtered.forEach(l => {
+                const z = isZombie(l);
+                const days = Math.max(0, Math.floor((new Date() - parseDate(l.last_touch_at)) / (1000 * 60 * 60 * 24)));
+                const ag = getAgent(l.assigned_agent_id);
+                const tr = document.createElement("tr");
+                tr.className = "clickable" + (z ? " row-zombie" : "") + (l.id === selectedPipelineLeadId ? " row-selected" : "");
+                tr.onclick = () => {
+                    selectedPipelineLeadId = l.id;
+                    renderPipelineTab();
+                };
+                tr.innerHTML = `
+          <td>${l.id}</td>
+          <td style="font-weight:700;">${l.conflict_flag ? "⚠️ " : ""}${l.full_name}</td>
+          <td>${l.phone}</td>
+          <td>${l.insurance_type}</td>
+          <td>${l.source}</td>
+          <td>${ag ? ag.name : "-"}</td>
+          <td>${STATUS_LABELS[l.status] || l.status}</td>
+          <td>${l.last_touch_at.slice(0, 16)}</td>
+          <td>${z ? `<span class="badge-amber">🧟 זומבי (${days} ימים)</span>` : `<span class="badge-green">✅ תקין</span>`}</td>
+        `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function handleReassign() {
+            if (!selectedPipelineLeadId) {
+                openModal("לא נבחר ליד", "יש להקיש על שורה בטבלה לפני העברה לנציג אחר.");
+                return;
+            }
+            const lead = getLead(selectedPipelineLeadId);
+            const newAgent = getAgent(document.getElementById("reassignAgent").value);
+            const nowStr = fmtDate(new Date());
+
+            if (!ACTIVE_STATUSES.includes(lead.status)) {
+                lead.status = "new";
+                lead.no_answer_count = 0;
+                lead.disqualification_reason = null;
+            }
+            lead.assigned_agent_id = newAgent.id;
+            lead.last_touch_at = nowStr;
+
+            const openTasks = state.tasks.filter(t => t.lead_id === lead.id && !t.is_completed);
+            if (openTasks.length > 0) {
+                openTasks.forEach(t => {
+                    t.agent_id = newAgent.id;
+                    t.due_at = nowStr;
+                    if (!t.description.startsWith("🔁")) t.description = "🔁 הועבר ממנהל | " + t.description;
+                });
+            } else {
+                state.tasks.push({
+                    id: state.nextIds.task++,
+                    lead_id: lead.id,
+                    agent_id: newAgent.id,
+                    due_at: nowStr,
+                    priority: 1,
+                    description: "🔁 הועבר ממנהל — שיקום ליד זומבי / פתיחה מחדש",
+                    is_completed: false
+                });
+            }
+
+            state.interactions.push({
+                id: state.nextIds.interaction++,
+                lead_id: lead.id,
+                agent_id: newAgent.id,
+                channel: "system",
+                outcome: "reassigned",
+                notes: `הועבר לטיפול אצל ${newAgent.name}`,
+                timestamp: nowStr
+            });
+
+            saveState();
+            renderPipelineTab();
+            openModal("הליד הועבר ושוקם ✅", `הליד '${lead.full_name}' הועבר אל ${newAgent.name} ונוסף מיד לראש תור הבוקר שלו.`);
+        }
+
+        // ================= TAB 4 LOGIC: MANAGER DASHBOARD =================
+        function renderManagerTab() {
+            // Availability toggles
+            const availBar = document.getElementById("availabilityBar");
+            availBar.innerHTML = "";
+            state.agents.forEach(ag => {
+                const lbl = document.createElement("label");
+                lbl.className = "inline-check";
+                lbl.innerHTML = `<input type="checkbox" ${ag.is_available ? "checked" : ""} /> ${ag.name} (${ag.specialty})`;
+                lbl.querySelector("input").onchange = (e) => {
+                    ag.is_available = e.target.checked;
+                    saveState();
+                };
+                availBar.appendChild(lbl);
+            });
+
+            // Calculate Leaderboard & global KPIs
+            let totalActive = 0, totalMeetings = 0, totalZombies = 0;
+            const allSla = [];
+
+            const lb = state.agents.map(ag => {
+                const leads = state.leads.filter(l => l.assigned_agent_id === ag.id);
+                const active = leads.filter(l => ACTIVE_STATUSES.includes(l.status));
+                const meetings = leads.filter(l => l.status === "meeting_set").length;
+                const zombies = active.filter(l => isZombie(l)).length;
+
+                const slas = leads
+                    .filter(l => l.first_contact_at)
+                    .map(l => Math.max(0, (parseDate(l.first_contact_at) - parseDate(l.created_at)) / 60000));
+                slas.forEach(v => allSla.push(v));
+
+                const avgSla = slas.length ? (slas.reduce((a, b) => a + b, 0) / slas.length).toFixed(1) : "0.0";
+                const hygiene = active.length ? ((1 - zombies / active.length) * 100).toFixed(1) : "100.0";
+                const targetPct = ag.monthly_meeting_target ? ((meetings / ag.monthly_meeting_target) * 100).toFixed(1) : "0.0";
+
+                totalActive += active.length;
+                totalMeetings += meetings;
+                totalZombies += zombies;
+
+                return {
+                    name: ag.name,
+                    specialty: ag.specialty,
+                    active: active.length,
+                    meetings,
+                    targetPct: Number(targetPct),
+                    avgSla,
+                    zombies,
+                    hygiene: Number(hygiene)
+                };
+            }).sort((a, b) => b.targetPct - a.targetPct || b.hygiene - a.hygiene);
+
+            const teamHygiene = totalActive ? (((1 - totalZombies / totalActive) * 100).toFixed(0) + "%") : "100%";
+            const teamSla = allSla.length ? ((allSla.reduce((a, b) => a + b, 0) / allSla.length).toFixed(1) + " דק'") : "0 דק'";
+
+            document.getElementById("kpiCards").innerHTML = `
+        <div class="kpi-card" style="border-top-color:#2563EB;"><div class="kpi-label">לידים פעילים בצנרת</div><div class="kpi-val">${totalActive}</div></div>
+        <div class="kpi-card" style="border-top-color:#16A34A;"><div class="kpi-label">פגישות שתואמו</div><div class="kpi-val">${totalMeetings}</div></div>
+        <div class="kpi-card" style="border-top-color:#EA580C;"><div class="kpi-label">זמן תגובה ממוצע (SLA)</div><div class="kpi-val">${teamSla}</div></div>
+        <div class="kpi-card" style="border-top-color:${totalZombies > 0 ? '#DC2626' : '#16A34A'};"><div class="kpi-label">היגיינת צנרת צוותית</div><div class="kpi-val">${teamHygiene}</div></div>
+      `;
+
+            document.getElementById("leaderboardTbody").innerHTML = lb.map(r => {
+                const hygBadge = r.hygiene < 80
+                    ? `<span class="badge-red">${r.hygiene}% (${r.zombies} זומבים)</span>`
+                    : `<span class="badge-green">${r.hygiene}%</span>`;
+                return `
+          <tr>
+            <td style="font-weight:700;">${r.name}</td>
+            <td>${r.specialty}</td>
+            <td>${r.active}</td>
+            <td>${r.meetings}</td>
+            <td style="font-weight:700;">${r.targetPct}%</td>
+            <td>${r.avgSla} דק'</td>
+            <td>${hygBadge}</td>
+          </tr>
+        `;
+            }).join("");
+
+            // Marketing Source Quality
+            const groups = {};
+            state.leads.forEach(l => {
+                if (!groups[l.source]) groups[l.source] = { total: 0, dead: 0, meetings: 0 };
+                groups[l.source].total += 1;
+                if (l.status === "closed_no_answer") groups[l.source].dead += 1;
+                if (l.status === "meeting_set") groups[l.source].meetings += 1;
+            });
+
+            document.getElementById("sourcesTbody").innerHTML = Object.entries(groups).map(([src, g]) => {
+                const deadRate = Number(((g.dead / g.total) * 100).toFixed(1));
+                const convRate = ((g.meetings / g.total) * 100).toFixed(1);
+                const deadBadge = deadRate >= 25 ? `<span class="badge-red">${deadRate}%</span>` : `${deadRate}%`;
+                return `
+          <tr>
+            <td style="font-weight:700;">${src}</td>
+            <td>${g.total}</td>
+            <td>${g.dead}</td>
+            <td>${deadBadge}</td>
+            <td style="font-weight:700; color:#15803D;">${convRate}%</td>
+          </tr>
+        `;
+            }).join("");
+        }
+
+        // Reset Demo
+        function confirmResetDemo() {
+            openModal(
+                "איפוס נתוני דמו",
+                "להחזיר את כל המערכת לנתוני ההדגמה ההתחלתיים הנקיים?",
+                [
+                    {
+                        label: "כן, אפס עכשיו",
+                        cls: "btn btn-red",
+                        onClick: () => {
+                            state = buildSeedState();
+                            saveState();
+                            selectedTaskId = null;
+                            selectedPipelineLeadId = null;
+                            populateAgentSelects();
+                            renderAgentTab();
+                            renderPipelineTab();
+                            renderManagerTab();
+                            closeModal();
+                        }
+                    },
+                    { label: "ביטול", cls: "btn btn-muted", onClick: closeModal }
+                ]
+            );
+        }
+
+        // Boot
+        state = loadState();
+        populateAgentSelects();
+        renderAgentTab();
+    </script>
+</body>
+
+</html>
