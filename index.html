@@ -7,8 +7,8 @@
         content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-    <meta name="apple-mobile-web-app-title" content="KDH CRM" />
-    <title>KDH Legal CRM</title>
+    <meta name="apple-mobile-web-app-title" content="KDAH CRM" />
+    <title>KDAH Legal CRM</title>
     <style>
         :root {
             --bg: #F1F5F9;
@@ -578,9 +578,9 @@
     <!-- Top Bar -->
     <header class="topbar">
         <div class="brand">
-            <div class="brand-badge">KDH</div>
+            <div class="brand-badge"></div>
             <div>
-                <div class="brand-title">KDH Legal CRM</div>
+                <div class="brand-title">KDAH Legal CRM</div>
                 <span class="brand-sub">ניתוב מומחי ביטוח • תור בוקר • היסטוריית לקוח • היגיינת צנרת</span>
             </div>
         </div>
@@ -830,7 +830,7 @@
     </div>
 
     <script>
-        const STORAGE_KEY = "kdh_crm_state_v1";
+        const STORAGE_KEY = "kdah_crm_state_v1";
         const ACTIVE_STATUSES = ["new", "no_answer_1", "no_answer_2"];
 
         const INSURANCE_QUESTIONS = {
@@ -893,7 +893,7 @@
             return fmtDate(new Date()).slice(0, 10);
         }
 
-        // Seed initial realistic KDH data
+        // Seed initial realistic KDAH data
         function buildSeedState() {
             const now = fmtDate(new Date());
             return {
@@ -1224,7 +1224,7 @@
                     description: "חזרה אחרונה + וואטסאפ - אין מענה 2",
                     is_completed: false
                 });
-                const waMsg = `שלום ${lead.full_name}, ניסינו לחזור אליך ממשרד עו"ד KDH לגבי פנייתך בנושא ${lead.insurance_type}. מתי נוח לשוחח קצרות?`;
+                const waMsg = `שלום ${lead.full_name}, ניסינו לחזור אליך ממשרד עו"ד KDAH לגבי פנייתך בנושא ${lead.insurance_type}. מתי נוח לשוחח קצרות?`;
                 saveState();
                 renderAgentTab();
                 openModal(
